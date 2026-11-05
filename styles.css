@@ -495,6 +495,7 @@ html[data-theme="dark"] .hero::before { opacity: .22; }
   gap: 8px;
   transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
 }
+.btn--sm { padding: 11px 22px; font-size: 13.5px; }
 .btn--solid { background: var(--accent-strong); color: var(--accent-ink); }
 .btn--solid:hover { background: var(--accent-ink); color: #fff; transform: translateY(-1px); }
 html[data-theme="dark"] .btn--solid:hover { box-shadow: 0 0 0 1px var(--border-strong); }
