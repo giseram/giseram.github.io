@@ -116,7 +116,7 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   padding: 0 48px;
-  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border-bottom: 1px solid var(--border);
@@ -321,8 +321,8 @@ html[data-theme="dark"] .hero::before { opacity: .22; }
 }
 /* Typewriter: la capa fantasma reserva el espacio, la viva se tipea encima */
 .hero h1 { position: relative; }
-.type-ghost { visibility: hidden; }
-.type-live { position: absolute; inset: 0; }
+.type-ghost { visibility: hidden; text-transform: uppercase; }
+.type-live { position: absolute; inset: 0; text-transform: uppercase; }
 .type-live::after {
   content: "";
   display: inline-block;
@@ -361,7 +361,7 @@ html[data-theme="dark"] .hero::before { opacity: .22; }
 }
 #heroTitle.is-done .accent { background-size: 100% 88%; color: var(--accent-ink); }
 .hero__lede {
-  font-size: 20px;
+  font-size: 17px;
   line-height: 1.55;
   color: var(--text);
   max-width: 54ch;
@@ -1124,4 +1124,57 @@ table.spec-table th { font-size: 11.5px; text-transform: uppercase; letter-spaci
   .emotion-strip__arrow { justify-content: center; }
   .emotion-strip__arrow svg { transform: rotate(90deg); }
   .hero, .section, .footer, .case-hero, .case-body { padding-left: 24px; padding-right: 24px; }
+}
+
+/* ---------- Nav: fondo oscuro con blur detrás del menú mobile (ver nav-menu.js) ---------- */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 19; /* debajo de .nav (20), encima del contenido */
+  background: rgba(13, 15, 16, .45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+.nav-backdrop.is-open { opacity: 1; visibility: visible; }
+html.nav-locked { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-backdrop { transition: none; }
+}
+
+/* ---------- Botón volver arriba (ver scroll-top.js) — solo mobile/tablet ---------- */
+.scroll-top {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 18; /* debajo del fondo del menú mobile */
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .25s ease, transform .25s cubic-bezier(.22,.61,.36,1), visibility .25s ease, background .25s ease, color .25s ease;
+}
+.scroll-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.scroll-top:active { transform: scale(.94); }
+@media (hover: hover) {
+  .scroll-top:hover { background: var(--accent-ink); color: #fff; }
+  html[data-theme="dark"] .scroll-top:hover { box-shadow: 0 0 0 1px var(--border-strong); }
+}
+@media (max-width: 900px) {
+  .scroll-top { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top { transition: none; }
 }
